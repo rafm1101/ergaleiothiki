@@ -10,7 +10,7 @@ re-install:
 	$(MAKE) install
 
 test:
-	poetry run pytest --cov iris --cov-report term-missing
+	poetry run pytest --cov ergaleiothiki --cov-report term-missing
 
 update-precommits:
 	poetry run pre-commit autoupdate
