@@ -1,2 +1,30 @@
-# ergaleiothiki
-Nemea: Repository for fundamental functionality.
+# Ergaleiothiki
+
+## Overview
+
+Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the repository holds low level tools with almost no dependencies.
+
+## Structure
+
+### Actual
+
+- `perdix`: Built-in basic types.
+
+### Guidelines
+
+## Observed code sweets and sours
+
+### Environment
+
+<!--
+1. `netcdf4`: The update from `1.7.2` to `1.7.3` made reading `netcdf` files more rigorous causing troubles reading own `netcdf` files. Solve this issue for allowing further updates.
+-->
+
+### Linting
+
+1. `@typing.overload`:
+   - `mypy` does not distinguish between `np.array` and `pd.DataFrame`, but `mypy` needs a subclassing hierarchy. Resolve (ignore) by `# type: ignore[overload-cannot-match]` at subsequent overloads.
+   - `mypy` does not distingiush between `pd.Series` and `pd.DataFrame`. If static types are not that relevant, use `PANDA = typing.TypeVar("PANDA", pd.Series, pd.DataFrame)`.
+   - `flake8` does not like ellipses on the same line as the function definition. Resolve (ignore) by `# noqa: E704`. Needs to follow `mypy` ignores.
+2. Function signature not correctly identified by `mypy`. Resolve (ignore) by `# type: ignore [call-arg]`.
+3. `docsig`: To skip checks on docstrings _temporarily_, use the directive `# docsig: disable`.

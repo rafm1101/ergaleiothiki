@@ -1,0 +1,16 @@
+build-docs:
+	poetry run pdoc -d numpy -o html_docs ergaleiothiki
+
+install:
+	poetry sync --all-extras --with dev,docs
+	poetry run pre-commit install
+
+re-install:
+	rm -rf .venv
+	$(MAKE) install
+
+test:
+	poetry run pytest --cov iris --cov-report term-missing
+
+update-precommits:
+	poetry run pre-commit autoupdate
