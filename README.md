@@ -8,9 +8,12 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 ### Actual
 
-- `atlas`: Earth-related computations like distances.
+- `atlas`: Earth-related computations.
+  - `earth`: Square in GCS coordinates, distance between two locations.
 - `perdix`: Built-in basic types.
-  - `coordinates`: `LocationGCS`, `AreaGCS` and the constructor between.
+  - `coordinates`: 
+    - `LocationGCS`, `AreaGCS` and the factory `AreaGCSFactory` between.
+    - `LocationCCS`, `AreaCCS` and the factory `AreaCCSFactory` between.
 
 ### Guidelines
 
