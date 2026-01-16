@@ -10,6 +10,7 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 - `atlas`: Earth-related computations like distances.
 - `perdix`: Built-in basic types.
+  - `coordinates`: `LocationGCS`, `AreaGCS` and the constructor between.
 
 ### Guidelines
 
