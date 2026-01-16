@@ -8,7 +8,12 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 ### Actual
 
+- `atlas`: Earth-related computations.
+  - `earth`: Square in GCS coordinates, distance between two locations.
 - `perdix`: Built-in basic types.
+  - `coordinates`: 
+    - `LocationGCS`, `AreaGCS` and the factory `AreaGCSFactory` between.
+    - `LocationCCS`, `AreaCCS` and the factory `AreaCCSFactory` between.
 
 ### Guidelines
 
@@ -28,3 +33,16 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
    - `flake8` does not like ellipses on the same line as the function definition. Resolve (ignore) by `# noqa: E704`. Needs to follow `mypy` ignores.
 2. Function signature not correctly identified by `mypy`. Resolve (ignore) by `# type: ignore [call-arg]`.
 3. `docsig`: To skip checks on docstrings _temporarily_, use the directive `# docsig: disable`.
+
+## Structure
+
+### Package
+
+1. Circular imports:
+   - Functions that are used package internally in e.g. fundamental objects _and_ externally may easily create circular imports. Avoid by:
+     - Creating private functions that carry the domain logic but rely on native Python objects in private modules.
+     - Letting higher-level objects rely on the private functions.
+     - Creating public functions that consume higher-level objects, and call the related private funtion.
+   - Example: `perdix.LocationGCSFactory` and `atlas._earth._compute_square_around_center`.
+
+### Objects
