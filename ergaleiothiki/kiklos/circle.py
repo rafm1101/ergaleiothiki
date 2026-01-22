@@ -29,10 +29,10 @@ def compass_polar_to_cartesian(
     _angle = np.asarray(angle, dtype=float)
     _radius = np.asarray(radius, dtype=float)
 
+    _validate_broadcastable(_angle, _radius, "`angle` and `radius`")
     _validate_notna_finite(_angle, "`angle`")
     _validate_notna_finite(_radius, "`radius`")
     _validate_non_negative(_radius, "`radius`")
-    _validate_broadcastable(_angle, _radius, "`angle` and `radius`")
 
     _angle_rad = np.deg2rad(_angle)
     x = np.sin(_angle_rad) * _radius
@@ -68,9 +68,9 @@ def cartesian_to_compass_polar(
     _x = np.asarray(x, dtype=float)
     _y = np.asarray(y, dtype=float)
 
+    _validate_broadcastable(_x, _y, "`x` and `y`")
     _validate_notna_finite(_x, "`x`")
     _validate_notna_finite(_y, "`y`")
-    _validate_broadcastable(_x, _y, "`x` and `y`")
 
     angle = (270 - np.rad2deg(np.arctan2(-_y, -_x))) % 360
     radius = (_x**2 + _y**2) ** 0.5
@@ -87,3 +87,70 @@ def _set_zero_masked_elements(a: NDArray[np.floating], mask: NDArray[np.bool]) -
     else:
         raise TypeError("Type %s not respected! %s", type(a))
     return a
+
+
+def wind_uv_to_compass_polar(
+    u: float | NDArray[np.floating], v: float | NDArray[np.floating]
+) -> tuple[NDArray[np.floating], NDArray[np.floating]]:
+    """Convert meteorological wind components (u, v) to compass polar coordinates.
+
+    Parameters
+    ----------
+    u, v
+        Pair of wind-(u, v) coordinates.
+
+    Returns
+    -------
+    direction, speed
+        Tuple of arrays.
+    """
+    _u = np.asarray(u, dtype=float)
+    _v = np.asarray(v, dtype=float)
+
+    _validate_broadcastable(_u, _v, "`u` and `v`")
+    _validate_notna_finite(_u, "`u`")
+    _validate_notna_finite(_v, "`v`")
+
+    direction, speed = cartesian_to_compass_polar(-_u, -_v)
+    return direction, speed
+
+
+def degrees_to_sector(
+    angles: NDArray[np.floating], n_sectors: int = 12
+) -> tuple[NDArray[np.floating], NDArray[np.floating]]:
+    """Sort angles into `n_sectors` sectors named after its midpoint.
+
+    Parameters
+    ----------
+    angles
+       Angles [°].
+    n_sectors
+       Number of sectors the angles are assigned to.
+
+    Returns
+    -------
+    assigned_sector_centers
+        Array of sector centers assigned to each angle.
+    sector_centers
+        Array of sector center values.
+
+
+    Notes
+    -----
+    1. Angles below 0 or above 360 are mapped back to [0, 360) (angles % 360).
+    2. The sectors are left-open and right-closed.
+       For n=12, the first sector is 0 and includes angles from 345° to 15°.
+    3. NaN and Inf are mapped to NaN.
+    """
+    _angles = np.asarray(angles, dtype=float)
+
+    _angles = _angles % 360
+    sector_centers = np.linspace(0, 360, n_sectors + 1)
+
+    distances = np.abs(_angles - sector_centers[:, None])
+    assigned_sector_centers = sector_centers[np.argmin(distances, axis=0)]
+
+    assigned_sector_centers = np.where(assigned_sector_centers == 360, 0, assigned_sector_centers)
+    assigned_sector_centers = np.where(~np.isfinite(_angles), np.nan, assigned_sector_centers)
+
+    return assigned_sector_centers, sector_centers[:-1]

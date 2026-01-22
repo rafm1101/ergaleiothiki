@@ -3,6 +3,8 @@ import pytest
 
 from ergaleiothiki.kiklos.circle import cartesian_to_compass_polar
 from ergaleiothiki.kiklos.circle import compass_polar_to_cartesian
+from ergaleiothiki.kiklos.circle import degrees_to_sector
+from ergaleiothiki.kiklos.circle import wind_uv_to_compass_polar
 
 
 @pytest.mark.parametrize(
@@ -75,3 +77,29 @@ def test_cartesian_to_compass_polar_circles(x, y, expected_angle, expected_radiu
     angle, radius = cartesian_to_compass_polar(x, y)
     assert np.allclose(angle, expected_angle)
     assert np.allclose(radius, expected_radius)
+
+
+@pytest.mark.parametrize(
+    "angles,n_sectors,expected",
+    [
+        (
+            np.array([-365, -5, 15, 15.1, 345, 345.1, 45]),
+            12,
+            (np.array([0, 0, 0, 30, 330, 0, 30]), np.arange(0, 360, 30)),
+        ),
+        (np.array([30, 345]), 11, (np.array([32.72727273, 0]), np.arange(0, 360, 32.72727273))),
+        ([np.nan], 12, ([np.nan], np.arange(0, 360, 30))),
+        ([np.nan, 5], 12, ([np.nan, 0], np.arange(0, 360, 30))),
+        ([np.inf, 5, -np.inf], 12, ([np.nan, 0, np.nan], np.arange(0, 360, 30))),
+    ],
+)
+def test_degrees_to_sector(angles, n_sectors, expected):
+    assigned_sector_centers, sector_centers = degrees_to_sector(angles, n_sectors=n_sectors)
+    assert np.allclose(assigned_sector_centers, expected[0], equal_nan=True)
+    assert np.allclose(sector_centers, expected[1])
+
+
+def test_wind_uv_to_compass_polar_negates_cartesian_to_compass_polar():
+    direction, speed = wind_uv_to_compass_polar(0.0, -1.0)
+    assert np.allclose(direction, 0.0)
+    assert np.allclose(speed, 1.0)
