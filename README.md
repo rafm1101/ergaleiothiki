@@ -10,14 +10,27 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 - `atlas`: Earth-related computations.
   - `earth`: Square in GCS coordinates, distance between two locations.
+- `kiklos`: Circular conversions.
 - `perdix`: Built-in basic types.
   - `coordinates`: 
     - `LocationGCS`, `AreaGCS` and the factory `AreaGCSFactory` between.
     - `LocationCCS`, `AreaCCS` and the factory `AreaCCSFactory` between.
+- `tididi`:
+  - `validate_numerics`: Validate numerical array inputs.
 
 ### Guidelines
 
 ## Observed code sweets and sours
+
+### Tagging
+
+1. Atm, the package is not registered in some registry. Instead tag the package:
+
+```bash
+git tag -a <version> -m "<message>"
+git push origin <version>
+```
+2. Side effect: There is currently no version resolution. Increase versions manually until further notice.
 
 ### Environment
 
@@ -44,5 +57,11 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
      - Letting higher-level objects rely on the private functions.
      - Creating public functions that consume higher-level objects, and call the related private funtion.
    - Example: `perdix.LocationGCSFactory` and `atlas._earth._compute_square_around_center`.
+2. Numerical functions:
+   - In case numpy array are consumed, prefer the following preparations:
+     1. Broadcast to numpy float arrays to ensure dealing with arrays and numbers (not objects).
+     1. Validate finiteness and not NaN.
+     1. Validate non-negativity if applicable (that validation assumes arrays containing numbers).
+
 
 ### Objects
