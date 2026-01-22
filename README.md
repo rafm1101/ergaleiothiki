@@ -22,6 +22,16 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 ## Observed code sweets and sours
 
+### Tagging
+
+1. Atm, the package is not registered in some registry. Instead tag the package:
+
+```bash
+git tag -a <version> -m "<message>"
+git push origin <version>
+```
+2. Side effect: There is currently no version resolution. Increase versions manually until further notice.
+
 ### Environment
 
 <!--
