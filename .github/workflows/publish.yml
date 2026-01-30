@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+env:
+  ACTIONS_STEP_DEBUG: true
+
 permissions:
   contents: read
   packages: write
@@ -31,7 +34,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          poetry install --no-dev
+          poetry install
 
       - name: Build the package
         run: |
