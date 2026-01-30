@@ -5,7 +5,7 @@ on:
     # tags:
     #   - "*"
     branches:
-      - 1-index-initialize-index
+      - main
 
 permissions:
   contents: read
