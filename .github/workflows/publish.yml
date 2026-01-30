@@ -1,0 +1,62 @@
+name: Build and Publish Package
+
+on:
+  push:
+    # tags:
+    #   - "*"
+    branches:
+      - 1-index-initialize-index
+
+permissions:
+  contents: read
+  packages: write
+  actions: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.13'
+
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          echo "$(poetry --version)" 
+
+      - name: Install dependencies
+        run: |
+          poetry install --no-dev
+
+      - name: Build the package
+        run: |
+          poetry build
+
+      - name: Checkout nemea-index
+        uses: actions/checkout@v2
+        with:
+          repository: rafm1101/nemea-index
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Copy package to nemea-index
+        run: |
+          PACKAGE_NAME=$(basename $(pwd))
+          VERSION=$(echo $GITHUB_REF | sed 's/refs\/tags\///')
+          mkdir -p $PACKAGE_NAME/$VERSION
+          cp dist/* ./$PACKAGE_NAME/$VERSION/
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+        run: |
+          git config --global user.name "${{ github.actor }}"
+          git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+          git add .
+          git commit -m "Update index with new version of $PACKAGE_NAME" || echo "No changes to commit"
+          git push origin main
