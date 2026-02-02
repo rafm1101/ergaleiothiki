@@ -3,18 +3,18 @@ default_language_version:
 
 repos:
   - repo: https://github.com/psf/black
-    rev: 25.12.0
+    rev: 26.1.0
     hooks:
       - id: black
         files: (iris|tests)
 
   - repo: https://github.com/ambv/black
-    rev: 25.12.0
+    rev: 26.1.0
     hooks:
       - id: black-jupyter
 
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.2
+    rev: 0.9.0
     hooks:
       - id: nbstripout
 
@@ -29,7 +29,7 @@ repos:
       - id: vulture
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.19.0
+    rev: v1.19.1
     hooks:
       - id: mypy
         additional_dependencies: [pandas-stubs, types-PyYAML, types-requests, types-python-dateutil]
@@ -49,7 +49,7 @@ repos:
           - Flake8-pyproject
 
   - repo: https://github.com/jshwi/docsig
-    rev: v0.72.0
+    rev: v0.77.0
     hooks:
       - id: docsig
         files: "iris/"

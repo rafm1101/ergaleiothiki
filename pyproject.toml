@@ -1,6 +1,6 @@
 [project]
 name = "ergaleiothiki"
-version = "0.2.0"
+version = "0.3.0"
 description = "Repository holding low level functions"
 authors = [{ name = "MR", email = "<raffmatth@gmail.com>" }]
 readme = "README.md"
@@ -16,7 +16,6 @@ pre-commit = "^3.8.0"
 pdoc = "^14.7.0"
 pytest-cov = "^4.1.0"
 pytest-xdist = "^3.8.0"
-ipykernel = "^6.31"
 
 [tool.poetry.group.docs]
 optional = true
