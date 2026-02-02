@@ -147,3 +147,16 @@ class AreaCCSFactory:
             west=location.easting - radius_m,
             zone=location.zone,
         )
+
+    @staticmethod
+    def from_boxlength(location: LocationCCS, meridional_km: float, zonal_km: float) -> AreaCCS:
+        """Generate from the center location and meridional (N-S) and zonal (E-W) extend [km]."""
+        half_meridional_m = meridional_km * 1000 / 2
+        half_zonal_m = zonal_km * 1000 / 2
+        return AreaCCS(
+            north=location.northing + half_meridional_m,
+            east=location.easting + half_zonal_m,
+            south=location.northing - half_meridional_m,
+            west=location.easting - half_zonal_m,
+            zone=location.zone,
+        )

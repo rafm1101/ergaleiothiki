@@ -4,6 +4,7 @@ import pytest
 from ergaleiothiki.tididi.validate_numerics import _validate_broadcastable
 from ergaleiothiki.tididi.validate_numerics import _validate_non_negative
 from ergaleiothiki.tididi.validate_numerics import _validate_notna_finite
+from ergaleiothiki.tididi.validate_numerics import _validate_positive
 
 
 @pytest.mark.parametrize(
@@ -21,6 +22,23 @@ def test_validate_non_negative_accepts_zero_and_positive(array):
 def test_validate_non_negative_rejects_negative(array):
     with pytest.raises(ValueError, match="contains negative"):
         _validate_non_negative(array, "`array`")
+
+
+@pytest.mark.parametrize(
+    "array",
+    [0.001, np.array([0.1]), np.array([3.141, 0.00001]), np.nan, np.inf],
+)
+def test_validate_positive_accepts_positive(array):
+    _validate_positive(array, "`array`")
+
+
+@pytest.mark.parametrize(
+    "array",
+    [np.array([-1.0]), np.array([0.0]), np.array([0.0, -3.141]), -np.inf],
+)
+def test_validate_positive_rejects_zero_and_negative(array):
+    with pytest.raises(ValueError, match="contains negative"):
+        _validate_positive(array, "`array`")
 
 
 @pytest.mark.parametrize(

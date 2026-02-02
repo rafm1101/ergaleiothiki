@@ -126,3 +126,13 @@ def test_area_ccs_factory_from_center_preserves_properties(location_ccs_potsdam)
     assert area.west < location_ccs_potsdam.easting < area.east
     assert area.north - location_ccs_potsdam.northing == pytest.approx(location_ccs_potsdam.northing - area.south)
     assert area.east - location_ccs_potsdam.easting == pytest.approx(location_ccs_potsdam.easting - area.west)
+
+
+def test_area_ccs_factory_from_boxlength_preserves_properties(location_ccs_potsdam):
+    area = AreaCCSFactory.from_boxlength(location=location_ccs_potsdam, meridional_km=1.0, zonal_km=2.0)
+    assert area.south < location_ccs_potsdam.northing < area.north
+    assert area.west < location_ccs_potsdam.easting < area.east
+    assert area.north - location_ccs_potsdam.northing == pytest.approx(location_ccs_potsdam.northing - area.south)
+    assert area.east - location_ccs_potsdam.easting == pytest.approx(location_ccs_potsdam.easting - area.west)
+    assert area.north - area.south == pytest.approx(1000.0)
+    assert area.east - area.west == pytest.approx(2000.0)
