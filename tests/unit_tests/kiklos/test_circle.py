@@ -83,9 +83,9 @@ def test_cartesian_to_compass_polar_circles(x, y, expected_angle, expected_radiu
     "angles,n_sectors,expected",
     [
         (
-            np.array([-365, -5, 15, 15.1, 345, 345.1, 45]),
+            np.array([-365, -5, -15, 15, 15.1, 345, 345.1, 45]),
             12,
-            (np.array([0, 0, 0, 30, 330, 0, 30]), np.arange(0, 360, 30)),
+            (np.array([0, 0, 330, 0, 30, 330, 0, 30]), np.arange(0, 360, 30)),
         ),
         (np.array([30, 345]), 11, (np.array([32.72727273, 0]), np.arange(0, 360, 32.72727273))),
         ([np.nan], 12, ([np.nan], np.arange(0, 360, 30))),

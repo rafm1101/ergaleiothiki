@@ -144,13 +144,16 @@ def degrees_to_sector(
     """
     _angles = np.asarray(angles, dtype=float)
 
-    _angles = _angles % 360
+    assigned_sector_centers = np.full_like(_angles, np.nan)
+    mask = np.isfinite(_angles)
+
+    if mask.any():
+        sector_width = 360.0 / n_sectors
+        _angles_normalized = np.mod(_angles[mask], 360)
+
+        sector_index = np.ceil((_angles_normalized - sector_width / 2) / sector_width).astype(int) % n_sectors
+        assigned_sector_centers[mask] = sector_index * sector_width
+
     sector_centers = np.linspace(0, 360, n_sectors + 1)
-
-    distances = np.abs(_angles - sector_centers[:, None])
-    assigned_sector_centers = sector_centers[np.argmin(distances, axis=0)]
-
-    assigned_sector_centers = np.where(assigned_sector_centers == 360, 0, assigned_sector_centers)
-    assigned_sector_centers = np.where(~np.isfinite(_angles), np.nan, assigned_sector_centers)
 
     return assigned_sector_centers, sector_centers[:-1]
