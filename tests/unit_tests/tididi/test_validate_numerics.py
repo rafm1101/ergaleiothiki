@@ -37,7 +37,7 @@ def test_validate_positive_accepts_positive(array):
     [np.array([-1.0]), np.array([0.0]), np.array([0.0, -3.141]), -np.inf],
 )
 def test_validate_positive_rejects_zero_and_negative(array):
-    with pytest.raises(ValueError, match="contains negative"):
+    with pytest.raises(ValueError, match="contains non-positive"):
         _validate_positive(array, "`array`")
 
 
