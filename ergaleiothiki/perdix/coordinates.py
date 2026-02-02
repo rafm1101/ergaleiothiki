@@ -80,6 +80,17 @@ class AreaGCSFactory:
         )
         return AreaGCS(north=edges[3], east=edges[1], south=edges[2], west=edges[0])
 
+    @staticmethod
+    def from_boxlength(location: LocationGCS, meridional_km: float, zonal_km: float) -> AreaGCS:
+        """Generate from the center location and meridional (N-S) and zonal (E-W) extend [km]."""
+        edges_meridional = _compute_square_around_center(
+            latitude=location.latitude, longitude=location.longitude, radius=meridional_km / 2
+        )
+        edges_zonal = _compute_square_around_center(
+            latitude=location.latitude, longitude=location.longitude, radius=zonal_km / 2
+        )
+        return AreaGCS(north=edges_meridional[3], east=edges_zonal[1], south=edges_meridional[2], west=edges_zonal[0])
+
 
 @dataclasses.dataclass(frozen=True)
 class LocationCCS(Coordinate):
@@ -145,5 +156,18 @@ class AreaCCSFactory:
             east=location.easting + radius_m,
             south=location.northing - radius_m,
             west=location.easting - radius_m,
+            zone=location.zone,
+        )
+
+    @staticmethod
+    def from_boxlength(location: LocationCCS, meridional_km: float, zonal_km: float) -> AreaCCS:
+        """Generate from the center location and meridional (N-S) and zonal (E-W) extend [km]."""
+        half_meridional_m = meridional_km * 1000 / 2
+        half_zonal_m = zonal_km * 1000 / 2
+        return AreaCCS(
+            north=location.northing + half_meridional_m,
+            east=location.easting + half_zonal_m,
+            south=location.northing - half_meridional_m,
+            west=location.easting - half_zonal_m,
             zone=location.zone,
         )

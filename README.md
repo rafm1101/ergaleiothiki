@@ -24,13 +24,19 @@ Ergaleiothiki is the collection of tools, one of which is ergaleio. As such, the
 
 ### Tagging
 
-1. Atm, the package is not registered in some registry. Instead tag the package:
+1. Atm, the package is registered in a locally hosted registry. Tag the package:
 
 ```bash
 git tag -a <version> -m "<message>"
 git push origin <version>
 ```
-2. Side effect: There is currently no version resolution. Increase versions manually until further notice.
+2. Build the package from this tag.
+
+```bash
+poetry build
+```
+3. Move files to `nemea-index/docs/simple/<package>/<version>/.
+4. Update index files.
 
 ### Environment
 

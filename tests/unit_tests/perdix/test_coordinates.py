@@ -72,6 +72,16 @@ def test_area_gcs_factory_from_center_preserves_properties(location_gcs_potsdam)
     assert area.east - location_gcs_potsdam.longitude == pytest.approx(location_gcs_potsdam.longitude - area.west)
 
 
+def test_area_gcs_factory_from_boxlength_preserves_properties(location_gcs_potsdam):
+    area = AreaGCSFactory.from_boxlength(location=location_gcs_potsdam, meridional_km=1.11, zonal_km=2.1)
+    assert area.south < location_gcs_potsdam.latitude < area.north
+    assert area.west < location_gcs_potsdam.longitude < area.east
+    assert area.north - location_gcs_potsdam.latitude == pytest.approx(location_gcs_potsdam.latitude - area.south)
+    assert area.east - location_gcs_potsdam.longitude == pytest.approx(location_gcs_potsdam.longitude - area.west)
+    assert area.north - area.south == pytest.approx(0.01, abs=1e-5)
+    assert area.east - area.west == pytest.approx(0.031, abs=2e-5)
+
+
 def test_location_ccs_is_immutable(location_ccs_potsdam):
     with pytest.raises(dataclasses.FrozenInstanceError):
         location_ccs_potsdam.northing = 5800000
@@ -126,3 +136,13 @@ def test_area_ccs_factory_from_center_preserves_properties(location_ccs_potsdam)
     assert area.west < location_ccs_potsdam.easting < area.east
     assert area.north - location_ccs_potsdam.northing == pytest.approx(location_ccs_potsdam.northing - area.south)
     assert area.east - location_ccs_potsdam.easting == pytest.approx(location_ccs_potsdam.easting - area.west)
+
+
+def test_area_ccs_factory_from_boxlength_preserves_properties(location_ccs_potsdam):
+    area = AreaCCSFactory.from_boxlength(location=location_ccs_potsdam, meridional_km=1.0, zonal_km=2.0)
+    assert area.south < location_ccs_potsdam.northing < area.north
+    assert area.west < location_ccs_potsdam.easting < area.east
+    assert area.north - location_ccs_potsdam.northing == pytest.approx(location_ccs_potsdam.northing - area.south)
+    assert area.east - location_ccs_potsdam.easting == pytest.approx(location_ccs_potsdam.easting - area.west)
+    assert area.north - area.south == pytest.approx(1000.0)
+    assert area.east - area.west == pytest.approx(2000.0)
