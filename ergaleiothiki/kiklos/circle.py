@@ -151,7 +151,7 @@ def degrees_to_sector(
         sector_width = 360.0 / n_sectors
         _angles_normalized = np.mod(_angles[mask], 360)
 
-        sector_index = np.ceil((_angles_normalized - sector_width / 2) / sector_width).astype(int) % n_sectors
+        sector_index = np.mod(np.ceil((_angles_normalized - sector_width / 2) / sector_width).astype(int), n_sectors)
         assigned_sector_centers[mask] = sector_index * sector_width
 
     sector_centers = np.linspace(0, 360, n_sectors + 1)
