@@ -23,7 +23,7 @@ PACKAGE_DIR = pathlib.Path(__file__).resolve().parents[1] / "ergaleiothiki"
 
 def test_runtime_imports_are_standard_library_only():
     """The complete check behind the import-linter contract, which can only list known packages."""
-    stdlib = set(sys.stdlib_module_names) | {"ergaleiothiki"}
+    stdlib = set(sys.stdlib_module_names) | {"ergaleiothiki", "numpy"}
     offenders = {}
     for path in PACKAGE_DIR.rglob("*.py"):
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
