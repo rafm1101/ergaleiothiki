@@ -27,11 +27,9 @@ def test_from_boxlength_uses_half_the_extent_per_direction():
     area = AreaGCSFactory.from_boxlength(LocationGCS(52.0, 13.0), meridional_km=10, zonal_km=20)
     assert area.north == pytest.approx(52.045066864972135, rel=1e-12)
     assert area.south == pytest.approx(51.954933135027865, rel=1e-12)
-    assert area.east == pytest.approx(13.146214031701174, rel=1e-12)  # same as radius 10 km
+    # The same as for a radius of 10 km.
+    assert area.east == pytest.approx(13.146214031701174, rel=1e-12)
     assert area.west == pytest.approx(12.853785968298826, rel=1e-12)
-
-
-# --- Known defects (intended behaviour, marked until fixed) --------------------------------------------------------
 
 
 @pytest.mark.xfail(strict=True, reason="WP5.3: AreaGCS is not validated; north below south is accepted")
