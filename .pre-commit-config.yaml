@@ -24,6 +24,7 @@ repos:
     rev: v2.4.1
     hooks:
       - id: mypy
+        args: ["ergaleiothiki"]
         pass_filenames: false
         additional_dependencies: [pandas-stubs, types-python-dateutil]
         exclude: tests/conftest.py
