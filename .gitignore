@@ -9,6 +9,9 @@ dist
 
 # directories
 __pycache__
+patches
+*_cache
+.venv
 
 # pytest artifacts
 .coverage

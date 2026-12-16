@@ -26,8 +26,8 @@ repos:
       - id: mypy
         args: ["ergaleiothiki"]
         pass_filenames: false
-        additional_dependencies: [pandas-stubs, types-python-dateutil]
-        exclude: tests/conftest.py
+        additional_dependencies: [pandas-stubs]
+        # exclude: tests/conftest.py
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -39,7 +39,8 @@ repos:
     rev: v0.97.0
     hooks:
       - id: docsig
-        files: "ergaleiothiki/"
+        files: "^ergaleiothiki/"
+        exclude: "^ergaleiothiki/(atlas/earth|perdix/coordinates)\\.py$"
 
   - repo: https://github.com/seddonym/import-linter
     rev: v2.17

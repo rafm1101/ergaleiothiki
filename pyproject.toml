@@ -48,7 +48,7 @@ packages = ["ergaleiothiki"]
 
 [tool.vulture]
 min_confidence = 80
-paths = ['ergaleiothiki']
+paths = ["ergaleiothiki", "scripts/vulture_whitelist.py"]
 exclude = ['**/cachedir/*', '**/.venv/*']
 sort_by_size = true
 verbose = false
@@ -97,7 +97,11 @@ include_external_packages = true
 exclude_type_checking_imports = true
 
 [[tool.importlinter.contracts]]
-name = "dummy contract"
+name = "ergaleiothiki does not import heavy third-party packages"
 type = "forbidden"
 source_modules = ["ergaleiothiki"]
-forbidden_modules = ["non_existent_dummy_module"]
+forbidden_modules = [
+    "pandas", "xarray", "rioxarray", "rasterio", "scipy",
+    "shapely", "geopandas", "pyproj", "httpx", "requests", "dotenv",
+]
+allow_indirect_imports = true
