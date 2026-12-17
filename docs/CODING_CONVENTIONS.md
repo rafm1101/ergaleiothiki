@@ -71,7 +71,7 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 
 ### 2.3 Imports
 
-- `import` of a module or a `from` import of a public name are both accepted; use one import per line. Prefer the module form where a bare name would be ambiguous (`import dataclasses`, `import pathlib`).
+- `import` of a module or a `from` import of a public name are both accepted. Order and layout are left to ruff (isort), which combines the names of one module on one line (`from iris.datasets.tiles import Tile, TileSchema`); they are not formatted by hand. Prefer the module form where a bare name would be ambiguous (`import dataclasses`, `import pathlib`).
 - A local name must not equal the name of an imported module.
 
 ## 3. Types and data
@@ -115,7 +115,7 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 
 | Topic | apollon | here | Why |
 | :--- | :--- | :--- | :--- |
-| Imports | Import modules, not names | Both forms, one per line | Existing code and downstream use import names (`from ergaleiothiki.perdix import AreaGCS`); rewriting them gains little |
+| Imports | Import modules, not names | Both forms, layout by ruff | Existing code and downstream use import names (`from ergaleiothiki.perdix import AreaGCS`); rewriting them gains little |
 | Acronyms | A fixed list | Extended by the domain terms above | They are the vocabulary of the field |
 | Tool settings | Listed in the document | In `pyproject.toml` only | One place to change |
 | vulture | Confidence at least 80 | Whitelist of the public API | Public functions are unused inside the package |
