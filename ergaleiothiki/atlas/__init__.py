@@ -1,3 +1,23 @@
-from ergaleiothiki._internal.autoimport import expose_members
+"""Functions on the earth, built on the coordinate objects."""
 
-expose_members(package_name=__name__, package_path=__path__, types=("function", "class", "instance"), recursive=True)
+from ergaleiothiki.atlas.earth import (
+    EARTH_EQUATORIAL_RADIUS_KM,
+    EARTH_MEAN_RADIUS_KM,
+    EARTH_POLAR_RADIUS_KM,
+    GeodesicDistance,
+    compute_geodesic_distance,
+    compute_haversine_distance,
+    compute_planar_distance,
+    compute_square_around_center,
+)
+
+__all__ = [
+    "EARTH_EQUATORIAL_RADIUS_KM",
+    "EARTH_MEAN_RADIUS_KM",
+    "EARTH_POLAR_RADIUS_KM",
+    "GeodesicDistance",
+    "compute_geodesic_distance",
+    "compute_haversine_distance",
+    "compute_planar_distance",
+    "compute_square_around_center",
+]

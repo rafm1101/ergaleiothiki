@@ -1,3 +1,15 @@
-from ergaleiothiki._internal.autoimport import expose_members
+"""Validation helpers."""
 
-expose_members(package_name=__name__, package_path=__path__, types=("function", "class", "instance"), recursive=True)
+from ergaleiothiki.tididi.validate_numerics import (
+    _validate_broadcastable,
+    _validate_non_negative,
+    _validate_notna_finite,
+    _validate_positive,
+)
+
+__all__ = [
+    "_validate_broadcastable",
+    "_validate_non_negative",
+    "_validate_notna_finite",
+    "_validate_positive",
+]

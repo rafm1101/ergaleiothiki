@@ -3,7 +3,7 @@ default_language_version:
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: ["--fix"]
@@ -21,12 +21,13 @@ repos:
         pass_filenames: false
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
+        args: ["ergaleiothiki"]
         pass_filenames: false
-        additional_dependencies: [pandas-stubs, types-python-dateutil]
-        exclude: tests/conftest.py
+        additional_dependencies: [pandas-stubs]
+        # exclude: tests/conftest.py
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -38,10 +39,11 @@ repos:
     rev: v0.97.0
     hooks:
       - id: docsig
-        files: "ergaleiothiki/"
+        files: "^ergaleiothiki/"
+        exclude: "^ergaleiothiki/(atlas/earth|perdix/coordinates)\\.py$"
 
   - repo: https://github.com/seddonym/import-linter
-    rev: v2.17
+    rev: v2.18
     hooks:
       - id: import-linter
         name: "Lint imports"

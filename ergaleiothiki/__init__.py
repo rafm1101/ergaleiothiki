@@ -1,14 +1,8 @@
-# fmt: off
+"""Coordinates and geodesy without third-party dependencies.
+
+Importing the package changes nothing: no logging configuration, no environment, no files (ADR 0004).
 """
-# **README**
-.. include:: ../README.md
-"""
-import logging
 
-from ergaleiothiki._internal.autoimport import expose_subpackages
+from ergaleiothiki import atlas, crs, geodesy, kiklos, perdix, tididi
 
-logging.basicConfig(level=logging.INFO)
-
-expose_subpackages(__name__, __path__)
-
-# fmt:on
+__all__ = ["atlas", "crs", "geodesy", "kiklos", "perdix", "tididi"]

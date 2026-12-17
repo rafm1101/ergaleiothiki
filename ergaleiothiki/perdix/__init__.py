@@ -1,3 +1,23 @@
-from ergaleiothiki._internal.autoimport import expose_members
+"""Coordinate objects: locations and rectangles in geographic and projected coordinates."""
 
-expose_members(package_name=__name__, package_path=__path__, types=("function", "class", "instance"), recursive=True)
+from ergaleiothiki.perdix.coordinates import (
+    AreaCCS,
+    AreaCCSFactory,
+    AreaGCS,
+    AreaGCSFactory,
+    Coordinate,
+    LocationCCS,
+    LocationGCS,
+    ellipsoid_of,
+)
+
+__all__ = [
+    "AreaCCS",
+    "AreaCCSFactory",
+    "AreaGCS",
+    "AreaGCSFactory",
+    "Coordinate",
+    "LocationCCS",
+    "LocationGCS",
+    "ellipsoid_of",
+]

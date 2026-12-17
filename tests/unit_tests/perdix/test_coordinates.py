@@ -2,12 +2,7 @@ import dataclasses
 
 import pytest
 
-from ergaleiothiki.perdix.coordinates import AreaCCS
-from ergaleiothiki.perdix.coordinates import AreaCCSFactory
-from ergaleiothiki.perdix.coordinates import AreaGCS
-from ergaleiothiki.perdix.coordinates import AreaGCSFactory
-from ergaleiothiki.perdix.coordinates import LocationCCS
-from ergaleiothiki.perdix.coordinates import LocationGCS
+from ergaleiothiki.perdix.coordinates import AreaCCS, AreaCCSFactory, AreaGCS, AreaGCSFactory, LocationCCS, LocationGCS
 
 
 @pytest.fixture
@@ -17,7 +12,7 @@ def location_gcs_potsdam():
 
 @pytest.fixture
 def location_ccs_potsdam():
-    return LocationCCS(northing=5807232, easting=367917, zone=33)
+    return LocationCCS(northing=5807232, easting=367917, crs=25833)
 
 
 def test_location_gcs_is_immutable(location_gcs_potsdam):
@@ -78,8 +73,9 @@ def test_area_gcs_factory_from_boxlength_preserves_properties(location_gcs_potsd
     assert area.west < location_gcs_potsdam.longitude < area.east
     assert area.north - location_gcs_potsdam.latitude == pytest.approx(location_gcs_potsdam.latitude - area.south)
     assert area.east - location_gcs_potsdam.longitude == pytest.approx(location_gcs_potsdam.longitude - area.west)
-    assert area.north - area.south == pytest.approx(0.01, abs=1e-5)
-    assert area.east - area.west == pytest.approx(0.031, abs=2e-5)
+    # 1.11 km along the meridian at 52 degrees: 0.009975 degrees (ADR 0003); before WP5 0.01.
+    assert area.north - area.south == pytest.approx(0.009975, abs=1e-5)
+    assert area.east - area.west == pytest.approx(0.030853, abs=1e-5)
 
 
 def test_location_ccs_is_immutable(location_ccs_potsdam):
@@ -88,19 +84,19 @@ def test_location_ccs_is_immutable(location_ccs_potsdam):
 
 
 def test_area_ccs_is_immutable():
-    area = AreaCCS(north=5808000, east=369000, south=5807000, west=367000, zone=33)
+    area = AreaCCS(north=5808000, east=369000, south=5807000, west=367000, crs=25833)
     with pytest.raises(dataclasses.FrozenInstanceError):
         area.north = 23
 
 
 def test_area_ccs_preserves_geometry():
-    area = AreaCCS(north=5808000, east=369000, south=5807000, west=367000, zone=33)
+    area = AreaCCS(north=5808000, east=369000, south=5807000, west=367000, crs=25833)
     assert area.north > area.south
     assert area.east > area.west
 
 
 def test_area_ccs_factory_from_bounds():
-    area = AreaCCSFactory.from_bounds(north=5808000, east=369000, south=5807000, west=367000, zone=33)
+    area = AreaCCSFactory.from_bounds(north=5808000, east=369000, south=5807000, west=367000, crs=25833)
     assert area.north == 5808000
     assert area.east == 369000
     assert area.south == 5807000
@@ -113,8 +109,8 @@ def test_area_ccs_factory_from_bounds():
     [(5808000, 5807000, 369000, 367000), (5808000, 5807000, 367000, 369000), (5807000, 5808000, 367000, 369000)],
 )
 def test_area_ccs_factory_from_vertices_orders_correctly(northing_1, northing_2, easting_1, easting_2):
-    location_1 = LocationCCS(northing=northing_1, easting=easting_1, zone=33)
-    location_2 = LocationCCS(northing=northing_2, easting=easting_2, zone=33)
+    location_1 = LocationCCS(northing=northing_1, easting=easting_1, crs=25833)
+    location_2 = LocationCCS(northing=northing_2, easting=easting_2, crs=25833)
     area = AreaCCSFactory.from_vertices(location_1, location_2)
     assert area.north == max(northing_1, northing_2)
     assert area.east == max(easting_1, easting_2)
@@ -124,7 +120,7 @@ def test_area_ccs_factory_from_vertices_orders_correctly(northing_1, northing_2,
 
 def test_area_ccs_factory_from_vertices_raises_error_given_different_zones(location_ccs_potsdam):
     location_other_zone = LocationCCS(
-        northing=location_ccs_potsdam.northing, easting=location_ccs_potsdam.easting, zone=32
+        northing=location_ccs_potsdam.northing, easting=location_ccs_potsdam.easting, crs=25832
     )
     with pytest.raises(ValueError):
         AreaCCSFactory.from_vertices(location_ccs_potsdam, location_other_zone)
