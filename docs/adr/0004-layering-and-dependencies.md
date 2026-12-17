@@ -2,7 +2,7 @@
 type: ADR
 id: "0004"
 title: "Layering and dependency policy"
-status: draft
+status: active
 provisional: false
 date: 2026-12-17
 replaces: []

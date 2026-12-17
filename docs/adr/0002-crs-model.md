@@ -2,7 +2,7 @@
 type: ADR
 id: "0002"
 title: "CRS model"
-status: draft
+status: active
 provisional: false
 date: 2026-12-17
 replaces: []

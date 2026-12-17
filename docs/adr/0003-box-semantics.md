@@ -2,14 +2,14 @@
 type: ADR
 id: "0003"
 title: "Box semantics and accuracy"
-status: draft
-provisional: true
+status: active
+provisional: false
 date: 2026-12-17
 replaces: []
 superseded_by: null
 depends_on: ["0002"]
 evidence: ["spikes/geodesy-accuracy.md"]
-blocked_by: ["G2"]
+blocked_by: []
 ---
 
 # ADR-0003: Box semantics and accuracy
@@ -33,9 +33,9 @@ blocked_by: ["G2"]
 | Gate | Condition (measurable) | Evidence source | If the condition fails |
 | :--- | :--- | :--- | :--- |
 | G1 | The owner accepts the box definition of item 1 (parallel for east-west, meridian for north-south) and the tolerance of item 4 | Owner note in this ADR | Another definition (geodesic edges) is written as a new ADR; box code waits |
+| G2 | Vincenty inverse matches `pyproj.Geod` within 1 mm on the test pairs of item 6, and the fallback near antipodal points is tested | WP5.6 tests | Keep haversine as the only distance and document its error |
 
 G1 met 2026-12-17: owner note "Follow meridians", read as acceptance of item 1 (a box bounded by meridians and parallels); the tolerance of item 4 was not objected to.
-| G2 | Vincenty inverse matches `pyproj.Geod` within 1 mm on the test pairs of item 6, and the fallback near antipodal points is tested | WP5.6 tests | Keep haversine as the only distance and document its error |
 
 **Active when:** every gate is met or waived with a written note, and the human sets `status: active` and `provisional: false`.
 

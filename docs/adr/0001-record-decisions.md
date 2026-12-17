@@ -2,7 +2,7 @@
 type: ADR
 id: "0001"
 title: "Record decisions as ADRs"
-status: draft
+status: active
 provisional: false
 date: 2026-12-16
 replaces: []

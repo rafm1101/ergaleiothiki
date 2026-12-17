@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (WP5)
+## 0.4.0 (2026-12-17)
 
 ### Breaking
 
