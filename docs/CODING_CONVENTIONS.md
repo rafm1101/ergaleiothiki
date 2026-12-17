@@ -77,7 +77,8 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 ## 3. Types and data
 
 - Every function has full type hints. `Any` only for decoded, not yet validated JSON, behind a named alias (`JsonValue`).
-- Data the package owns (tiles, areas, locations, records read from sidecars) is `@dataclasses.dataclass(frozen=True)`; new classes add `slots=True`. Mutable dataclasses only where a record is built up step by step, and then not shared.
+- Data the package owns (tiles, areas, locations, records read from sidecars) is `@dataclasses.dataclass(frozen=True, slots=True)`. Existing dataclasses are not changed to add `slots`. Mutable dataclasses only where a record is built up step by step, and then not shared.
+- **Why `slots=True`** (owner 2026-12-16). A slotted instance has no `__dict__`: it holds exactly its declared fields, so an attribute that is not declared cannot be added by accident, which matters most for the mutable records. It also uses less memory and reads attributes slightly faster, which counts where many small records are created, such as tiles or products of a catalogue result. The cost: `functools.cached_property` does not work (compute the value in `__post_init__` or in a function), `weakref` needs `weakref_slot=True`, and a subclass of a slotted dataclass must be slotted too. Python 3.13 handles `dataclasses.replace`, copying and pickling of frozen slotted dataclasses.
 - Untrusted input (a catalogue reply, a file a person edited) stays decoded JSON until a check has walked it and reported every problem. Only then is it converted into dataclasses.
 - Closed sets of values are `enum.Enum` or a `Literal`, not bare strings, inside the package. At the boundary the string form is kept.
 
@@ -88,7 +89,7 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 - Paths use `pathlib.Path`; text files are read and written with `encoding="utf-8"`.
 - Exceptions are specific. No bare `except` and no `except Exception` without re-raising; errors that are part of the result (a missing tile, a failed rule) are values, not exceptions, unless the caller asked for an exception.
 - Absence is stated, never silent. A function that can return less than was asked for says so in its result or fails when the caller asked it to.
-- A function does one thing; complexity at most 12 [PROPOSED]. Split by rule or step.
+- A function does one thing; complexity at most 12. Split by rule or step.
 - Public and private: a name without a leading underscore is the module's API; everything else starts with `_`. Keep the API small. Other packages import public names only.
 
 ## 5. Docstrings and comments
@@ -102,7 +103,7 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 
 ## 6. Tests
 
-- Tests live below `tests/` and follow the package structure: `tests/unit_tests/<package path>/test_<module>.py` for the behaviour of a module; contracts that other code relies on (the coordinate objects and the box factories) are changed only through an ADR.
+- Tests live below `tests/` and follow the package structure: `tests/unit_tests/<package path>/test_<module>.py` for the behaviour of a module. ergaleiothiki has unit tests only; the behaviour that other code relies on (the coordinate objects and the box factories) is changed only through an ADR.
 - Test names are `test_<function_name>` for the plain case and `test_<function_name>_given_<condition>` for the others.
 - Tests run offline. HTTP is mocked (`httpx.MockTransport`); no test needs a token, a network or a data lake. Tests that touch the environment set it explicitly and never read a developer's `.env`.
 - Behaviour at import time (logging, environment, dependencies) is tested in a fresh interpreter, because the test process has already imported the package.
@@ -114,7 +115,7 @@ Predicates are named `is_`, `has_` or `can_` and return `bool`. Exceptions to th
 
 | Topic | apollon | here | Why |
 | :--- | :--- | :--- | :--- |
-| Imports | Import modules, not names | Both forms, one per line | Existing code and downstream use import names (`from ergaleiothiki.perdix import AreaGCS`); rewriting them gains little [PROPOSED] |
+| Imports | Import modules, not names | Both forms, one per line | Existing code and downstream use import names (`from ergaleiothiki.perdix import AreaGCS`); rewriting them gains little |
 | Acronyms | A fixed list | Extended by the domain terms above | They are the vocabulary of the field |
 | Tool settings | Listed in the document | In `pyproject.toml` only | One place to change |
 | vulture | Confidence at least 80 | Whitelist of the public API | Public functions are unused inside the package |
