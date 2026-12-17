@@ -1,3 +1,15 @@
-from ergaleiothiki._internal.autoimport import expose_members
+"""Circular conversions of coordinates using meteorological conventions."""
 
-expose_members(package_name=__name__, package_path=__path__, types=("function", "class", "instance"), recursive=True)
+from ergaleiothiki.kiklos.circle import (
+    cartesian_to_compass_polar,
+    compass_polar_to_cartesian,
+    degrees_to_sector,
+    wind_uv_to_compass_polar,
+)
+
+__all__ = [
+    "cartesian_to_compass_polar",
+    "compass_polar_to_cartesian",
+    "degrees_to_sector",
+    "wind_uv_to_compass_polar",
+]

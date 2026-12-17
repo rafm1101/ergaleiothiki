@@ -106,3 +106,8 @@ forbidden_modules = [
     "shapely", "geopandas", "pyproj", "httpx", "requests", "dotenv",
 ]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "ergaleiothiki is layered: atlas above perdix above the independent leaves crs and geodesy"
+type = "layers"
+layers = ["ergaleiothiki.atlas", "ergaleiothiki.perdix", "ergaleiothiki.crs | ergaleiothiki.geodesy"]

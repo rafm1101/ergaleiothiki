@@ -20,7 +20,7 @@ ergaleiothiki provides small, dependency-free tools for coordinates on the earth
 
 ## 2. System model
 
-### 2.1 Layers (target)
+### 2.1 Layers (enforced by an import-linter contract since WP5.1)
 
 ```mermaid
 flowchart TB
@@ -36,12 +36,14 @@ flowchart TB
 
 | Aspect | Today | Target | Work package |
 | :--- | :--- | :--- | :--- |
-| Layering | `perdix.coordinates` imports `atlas._earth`, `atlas.earth` imports `perdix.coordinates` | `crs` and `geodesy` leaves; no cycle | WP5.1 |
-| CRS | GCS has none; CCS has only `zone` | `crs` EPSG integer on all objects, validation | WP5.2, WP5.3 |
-| Interop | None | `bounds`, `__geo_interface__`, `crs` | WP5.4 |
-| Box maths | Geocentric radius times cosine of latitude; estimated error 0.3 to 0.4 percent at 52°N | Ellipsoidal radii of curvature, checked against `pyproj.Geod` | WP5.6 |
-| Tuple orders | `AreaGCS` (north, east, south, west); `compute_square_around_center` (west, east, south, north); shapely (west, south, east, north) | Named tuple for the function; `bounds` for shapely | WP5.4, WP5.5 |
-| Autoimport | Present | Removed | WP5.7 |
+| Layering | `atlas > perdix > crs | geodesy`; no cycle; `crs` and `geodesy` are leaves | Same | WP5.1 (done) |
+| CRS | An EPSG integer `crs` on every object; GCS default 4326; CCS has none. Knowledge from `crs_table.json`; unknown codes accepted with `None` properties | Same | WP5.2, WP5.3 (done) |
+| Validation | Raises for non-finite numbers, latitude beyond 90°, inverted areas, a class that does not match the kind of a known code. `check()` gives feedback (logged at INFO) | Same | WP5.3 (done) |
+| Interop | `bounds` (west, south, east, north), `__geo_interface__`, `crs` as an integer, `in_axis_order()` | Same | WP5.4 (done) |
+| Box maths | Radii of curvature on the ellipsoid of the CRS; error below 1 m up to 200 km | Same | WP5.6 (done) |
+| Distances | `compute_geodesic_distance` (Vincenty, haversine fallback), `compute_planar_distance`, `compute_haversine_distance` (sphere, up to 0.56 %) | Same | WP5.9 (done) |
+| Tuple orders | `AreaGCS` (north, east, south, west); `compute_square_around_center` returns the named tuple `Edges` (west, east, south, north); `bounds` (west, south, east, north) | Same | WP5.4, WP5.5 (done) |
+| Autoimport | Removed; explicit `__all__` | Same | WP5.7 (done) |
 
 ## 3. The decision hierarchy
 

@@ -1,7 +1,8 @@
-"""Characterisation of box creation and of known defects of the coordinate objects (WP0.5).
+"""Characterisation of box creation of the coordinate objects (WP0.5, updated in WP5).
 
-Passing tests pin current behaviour. Tests marked `xfail(strict=True)` state the intended behaviour and name the task
-that fixes it; when it lands the test passes, strict mode fails it, and the marker is removed.
+The values pin the box of ADR 0003. Before WP5 the box was up to 0.65 % too small or too large (see
+`docs/spikes/geodesy-accuracy.md`); the old values were, for 52 degrees and 10 km, north 52.09013372994427 and east
+13.146214031701174.
 """
 
 import pytest
@@ -12,10 +13,10 @@ from ergaleiothiki.perdix import AreaGCS, AreaGCSFactory, LocationCCS, LocationG
 @pytest.mark.parametrize(
     ("latitude", "north", "east", "south", "west"),
     [
-        (0.0, 0.09013372994427096, 13.089831528411953, -0.09013372994427096, 12.910168471588047),
-        (52.0, 52.09013372994427, 13.146214031701174, 51.90986627005573, 12.853785968298826),
-        (80.0, 80.09013372994427, 13.519006385168726, 79.90986627005573, 12.480993614831274),
-        (-33.0, -32.90986627005573, 13.107217821947556, -33.09013372994427, 12.892782178052444),
+        (0.0, 0.09043694713940624, 13.089831528411953, -0.09043694713940624, 12.910168471588047),
+        (52.0, 52.0898729320381, 13.145607001641597, 51.9101270679619, 12.854392998358403),
+        (80.0, 80.08955739188397, 13.515637067173614, 79.91044260811603, 12.484362932826386),
+        (-33.0, -32.9098316464089, 13.107005414711102, -33.0901683535911, 12.892994585288898),
     ],
 )
 def test_from_center_values(latitude, north, east, south, west):
@@ -25,30 +26,26 @@ def test_from_center_values(latitude, north, east, south, west):
 
 def test_from_boxlength_uses_half_the_extent_per_direction():
     area = AreaGCSFactory.from_boxlength(LocationGCS(52.0, 13.0), meridional_km=10, zonal_km=20)
-    assert area.north == pytest.approx(52.045066864972135, rel=1e-12)
-    assert area.south == pytest.approx(51.954933135027865, rel=1e-12)
+    assert area.north == pytest.approx(52.04493663837773, rel=1e-12)
+    assert area.south == pytest.approx(51.95506336162227, rel=1e-12)
     # The same as for a radius of 10 km.
-    assert area.east == pytest.approx(13.146214031701174, rel=1e-12)
-    assert area.west == pytest.approx(12.853785968298826, rel=1e-12)
+    assert area.east == pytest.approx(13.145607001641597, rel=1e-12)
+    assert area.west == pytest.approx(12.854392998358403, rel=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason="WP5.3: AreaGCS is not validated; north below south is accepted")
 def test_inverted_area_is_rejected():
     with pytest.raises(ValueError):
         AreaGCS(north=-10, east=0, south=10, west=0)
 
 
-@pytest.mark.xfail(strict=True, reason="WP5.3: latitudes beyond 90 degrees are accepted")
 def test_latitude_out_of_range_is_rejected():
     with pytest.raises(ValueError):
         LocationGCS(latitude=95, longitude=0)
 
 
-@pytest.mark.xfail(strict=True, reason="WP5.5: __str__ prints N and E for negative values")
 def test_string_uses_hemisphere_letters():
     assert "S" in str(LocationGCS(-10, -20)) and "W" in str(LocationGCS(-10, -20))
 
 
-@pytest.mark.xfail(strict=True, reason="WP5.5: to_string labels the easting 'Longitude'")
 def test_ccs_to_string_labels_the_easting():
-    assert "Easting" in LocationCCS(5_700_000, 400_000, 32).to_string()
+    assert "Easting" in LocationCCS(5_700_000, 400_000, 25832).to_string()
